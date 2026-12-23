@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>【展氏新解】進階實用電池：電池比較、鋰離子電池、氫氧與甲醇燃料電池</title>
-  <meta name="description" content="高三化學選修：實用電池進階篇。四大電池總比較、鋰離子電池（層狀嵌鋰結構與非水電解質）、氫氧燃料電池（PEM 質子交換膜與多孔鉑電極）、直接甲醇燃料電池（碳原子氧化數判定-2 to +4與六電子反應）。">
-  <meta property="og:title" content="【展氏新解】進階實用電池：電池比較、鋰離子電池、氫氧與甲醇燃料電池">
-  <meta property="og:description" content="① 四大電池總比較 · ② 鋰離子電池層狀嵌鋰 · ③ 氫氧燃料電池質子交換膜 · ④ 直接甲醇燃料電池碳氧化數判定 6e⁻ · 隨堂測驗 8 題與挖空複習">
+  <title>【展氏新解】實用電池（下）：四大電池比較、鋰離子電池與燃料電池</title>
+  <meta name="description" content="高三化學選修：乾電池、鉛蓄電池、鋰離子電池與燃料電池電壓與充放電比較、非水電解質 LiClO₄ 鋰離子嵌層機制、氫氧質子交換膜燃料電池（E°=1.23V 但實際<1V）、直接甲醇燃料電池與共價鍵氧化數判斷法。">
+  <meta property="og:title" content="【展氏新解】實用電池（下）：四大電池比較、鋰離子電池與燃料電池">
+  <meta property="og:description" content="① 四大電池電壓與充放電對照 · ② 鋰離子電池非水電解質與搖椅機制 · ③ 氫氧燃料電池 E°=1.23V 與實際壓降 · ④ 甲醇燃料電池與共價鍵氧化數">
   <style>
     :root {
       --bg-board: #142c1f;
@@ -100,6 +100,16 @@
       padding: 0 2px;
       line-height: 1.2;
       font-weight: 800;
+    }
+
+    .board-tag-box {
+      display: inline-block;
+      border: 1.5px solid currentColor;
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-weight: 900;
+      font-size: 0.76rem;
+      line-height: 1.3;
     }
 
     .toolbar {
@@ -221,6 +231,7 @@
       line-height: 1.45;
     }
 
+    /* 4 欄大黑板架構 */
     .board-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -294,18 +305,66 @@
       display: block;
       white-space: nowrap;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Noto Sans TC", monospace;
-      font-size: clamp(0.62rem, 2.6vw, 0.69rem);
-      letter-spacing: -0.35px;
+      font-size: clamp(0.64rem, 2.3vw, 0.72rem);
+      letter-spacing: -0.25px;
       font-weight: 800;
       color: var(--chalk-yellow);
       margin-top: 2px;
     }
 
+    .cell-notation {
+      background: rgba(103, 232, 249, 0.08);
+      border: 1px solid var(--chalk-cyan);
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Noto Sans TC", monospace;
+      font-size: 0.74rem;
+      line-height: 1.58;
+    }
+
+    .mnemonic-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      font-size: 0.72rem;
+    }
+    .mnemonic-pill {
+      background: rgba(253, 224, 71, 0.08);
+      border: 1px dashed var(--chalk-yellow);
+      border-radius: 6px;
+      padding: 5px 6px;
+      text-align: center;
+      line-height: 1.42;
+    }
+    body.theme-paper .mnemonic-pill { background: #fffbeb; }
+
+    .note-pill {
+      display: block;
+      text-align: center;
+      padding: 5px 7px;
+      border-radius: 4px;
+      background: var(--highlight-bg);
+      color: var(--chalk-yellow);
+      font-size: 0.74rem;
+      line-height: 1.48;
+      font-weight: 700;
+      margin-top: auto;
+    }
+
+    .note-pill-list {
+      text-align: left;
+      padding: 6px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    /* 獨立圖檔嵌入容器 */
     .diagram-slot {
       width: 100%;
       background-color: var(--diagram-bg);
       border-radius: 8px;
-      padding: 6px;
+      padding: 6px 4px;
       border: 1px solid var(--card-border);
       display: flex;
       flex-direction: column;
@@ -314,15 +373,13 @@
       overflow: hidden;
     }
 
-    .diagram-slot svg {
+    .diagram-slot img {
+      display: block;
       width: 100%;
       height: auto;
-      display: block;
+      border-radius: 6px;
+      object-fit: contain;
     }
-
-    .svg-text { fill: var(--text-main); font-size: 11px; font-weight: 700; font-family: "Noto Sans TC", sans-serif; }
-    .svg-text-sub { fill: var(--text-sub); font-size: 9px; font-weight: 600; font-family: "Noto Sans TC", sans-serif; }
-    .svg-chem { fill: var(--text-main); font-size: 11px; font-weight: 800; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Noto Sans TC", monospace; }
 
     .diagram-caption {
       font-size: 0.71rem;
@@ -330,8 +387,40 @@
       margin-top: 4px;
       text-align: center;
       font-weight: 600;
+      padding: 0 4px;
     }
 
+    /* 比較大表（欄位一） */
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.74rem;
+    }
+    .compare-table th, .compare-table td {
+      border: 1px solid var(--card-border);
+      padding: 7px 5px;
+      text-align: center;
+      vertical-align: middle;
+    }
+    .compare-table th {
+      background: var(--table-th-bg);
+      color: var(--chalk-yellow);
+      font-weight: 900;
+      font-size: 0.76rem;
+    }
+    .compare-table td.name-cell {
+      text-align: left;
+      padding-left: 7px;
+      line-height: 1.4;
+    }
+    .compare-sub {
+      display: block;
+      font-size: 0.67rem;
+      color: var(--text-sub);
+      font-weight: 600;
+    }
+
+    /* 延伸思維專區響應式排版（2x2 格＋全寬 E 區） */
     .ext-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -346,6 +435,7 @@
       .ext-grid { grid-template-columns: 1fr; }
     }
 
+    /* 迷你表格 */
     .mini-table {
       width: 100%;
       border-collapse: collapse;
@@ -363,6 +453,7 @@
       font-weight: 800;
     }
 
+    /* 挖空模式樣式 */
     .cloze { transition: background-color 0.2s ease, color 0.2s ease; cursor: default; }
     body.cloze-mode .cloze {
       background: #475569 !important;
@@ -458,7 +549,7 @@
   <div class="toolbar">
     <div class="toolbar-title-wrap">
       <span class="brand-tag">展氏新解</span>
-      <span class="toolbar-title">進階實用電池：電池比較、鋰離子電池、氫氧與甲醇燃料電池</span>
+      <span class="toolbar-title">實用電池：四大電池比較、鋰離子電池與燃料電池（氫氧／甲醇）</span>
     </div>
     <div class="btn-group">
       <button class="btn btn-primary" onclick="openQuiz()">📝 進入隨堂測驗</button>
@@ -474,329 +565,223 @@
     <div class="board-header">
       <div class="main-title-wrap">
         <span class="brand-tag" style="font-size:0.95rem; padding:3px 8px;">展氏新解</span>
-        <h1>進階實用電池：電池比較、鋰離子電池與燃料電池</h1>
-        <span class="badge-pill">① 四大電池總比較 · ② 鋰離子層狀嵌鋰與非水電解質 · ③ 氫氧燃料電池質子交換膜 · ④ 甲醇燃料電池碳原子氧化數 6e⁻</span>
+        <h1>實用電池：四大電池比較、鋰離子電池與燃料電池</h1>
+        <span class="badge-pill">① 四大電池電壓與充放電對照 · ② 鋰離子電池 LiₓC₆ × Li₍₁₋ₓ₎CoO₂ · ③ 氫氧燃料電池 E°=1.23V 但實際&lt;1V · ④ 甲醇燃料電池與共價鍵氧化數</span>
       </div>
     </div>
 
     <!-- 四大核心欄位 -->
     <div class="board-grid">
 
-      <!-- 欄位一：常見電池總比較 -->
+      <!-- 欄位一：電池比較 -->
       <div class="col-card">
         <div class="col-title">
-          <span>一、常見電池總比較</span>
-          <span style="font-size:0.72rem; opacity:0.85;">一次 vs 二次 vs 燃料</span>
+          <span>一、電池比較總覽</span>
+          <span style="font-size:0.72rem; opacity:0.85;">電壓 × 是否可充電</span>
         </div>
 
-        <div class="section-box" style="border-left-color: var(--chalk-yellow);">
-          <div class="sub-head" style="color:var(--chalk-yellow);">四大實用電池核心總覽</div>
-          <table class="mini-table" style="margin-top:4px;">
-            <thead>
-              <tr>
-                <th>種類</th>
-                <th>電壓</th>
-                <th>可否充電</th>
-                <th>電解質與特色</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><b>乾電池</b></td>
-                <td>1.5 V</td>
-                <td><span class="cloze" style="color:var(--chalk-pink); font-weight:bold;">一次</span>電池</td>
-                <td>NH₄Cl、ZnCl₂ / KOH 糊狀</td>
-              </tr>
-              <tr>
-                <td><b>蓄電池</b></td>
-                <td>2.0 V/槽</td>
-                <td><span class="cloze" style="color:var(--chalk-green); font-weight:bold;">二次</span>電池</td>
-                <td>H₂SO₄(aq) (串聯 3槽=6V / 6槽=12V)</td>
-              </tr>
-              <tr>
-                <td><b>鋰離子電池</b></td>
-                <td><b style="color:var(--chalk-cyan);">3.6 V</b></td>
-                <td><span class="cloze" style="color:var(--chalk-green); font-weight:bold;">二次</span>電池</td>
-                <td>有機<span class="cloze" style="color:var(--chalk-yellow); font-weight:bold;">非水電解質</span> (LiClO₄)</td>
-              </tr>
-              <tr>
-                <td><b>燃料電池</b></td>
-                <td>&lt; 1.0 V</td>
-                <td><span class="cloze" style="color:var(--chalk-orange); font-weight:bold;">補充燃料</span></td>
-                <td>外部連續供電，能源效率高</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>電池種類</th>
+              <th>單組電壓</th>
+              <th>是否可充電</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="name-cell">
+                <b style="color:var(--chalk-cyan);">乾電池</b>
+                <span class="compare-sub">NH₄Cl 或 KOH</span>
+              </td>
+              <td><span class="cloze gold-val">1.5 V</span></td>
+              <td style="color:var(--chalk-green); font-weight:800;"><span class="cloze">一次電池</span></td>
+            </tr>
+            <tr>
+              <td class="name-cell">
+                <b style="color:var(--chalk-orange);">蓄電池（鉛酸）</b>
+                <span class="compare-sub">可串聯 ×3 或 ×6</span>
+              </td>
+              <td><span class="cloze gold-val">2.0 V</span></td>
+              <td style="color:var(--chalk-cyan); font-weight:800;"><span class="cloze">二次電池</span></td>
+            </tr>
+            <tr>
+              <td class="name-cell">
+                <b style="color:var(--chalk-purple);">鋰離子電池</b>
+                <span class="compare-sub" style="color:var(--chalk-pink);">⚠️ 不是鋰電池！</span>
+              </td>
+              <td><span class="cloze gold-val">3.6 V</span></td>
+              <td style="color:var(--chalk-cyan); font-weight:800;"><span class="cloze">二次電池</span></td>
+            </tr>
+            <tr>
+              <td class="name-cell">
+                <b style="color:var(--chalk-green);">燃料電池</b>
+                <span class="compare-sub">板書比喻：像內燃機</span>
+              </td>
+              <td><span class="cloze" style="color:var(--chalk-red); font-weight:900;">&lt; 1 V</span></td>
+              <td style="color:var(--chalk-yellow); font-weight:800;"><span class="cloze">補充燃料</span></td>
+            </tr>
+          </tbody>
+        </table>
 
         <div class="section-box" style="border-left-color: var(--chalk-cyan);">
-          <div class="sub-head" style="color:var(--chalk-cyan);">效率大比拚</div>
-          <div style="font-size:0.76rem; line-height:1.55;">
-            • 傳統內燃機：效率僅約 <span class="gold-val">25%</span>（受卡諾循環熱機限制）<br>
-            • 燃料電池：直接將化學能轉為電能，效率高達 <span class="gold-val">40%～60%</span>！
+          <div class="sub-head" style="color:var(--chalk-cyan);">電壓由小排到大（速記梯隊）</div>
+          <div style="font-size:0.75rem; line-height:1.62;">
+            • <b style="color:var(--chalk-green);">燃料電池</b>（實際單組多 &lt; 1 V）＜ <b style="color:var(--chalk-cyan);">乾電池</b>（1.5 V）＜ <b style="color:var(--chalk-orange);">鉛蓄電池</b>（2.0 V／槽）＜ <b style="color:var(--chalk-purple);">鋰離子電池</b>（額定約 3.6 V）。
           </div>
-        </div>
-
-        <div class="note-pill">
-          📌 展哥叮嚀：燃料電池不是「儲能裝置」，而是只要持續補充燃料就能連續發電的「發電機」！
-        </div>
-      </div>
-
-      <!-- 欄位二：鋰離子電池 (Lithium-ion Battery) -->
-      <div class="col-card">
-        <div class="col-title">
-          <span>二、鋰離子電池 (非水電解質)</span>
-          <span style="font-size:0.72rem; opacity:0.85;">LiClO₄ · 3.6 V · 嵌鋰結構</span>
-        </div>
-
-        <div class="cell-notation" style="font-size:0.71rem;">
-          <div><b>電解質</b>：<b>LiClO₄</b> 溶於碳酸酯類等<span class="cloze" style="color:var(--chalk-cyan); font-weight:900;">有機非水溶劑</span></div>
-          <div style="margin-top:2px; border-top:1px dashed var(--card-border); padding-top:2px;">
-            <b>工作電壓</b>：約 <b style="color:var(--chalk-yellow);">3.6 V</b>（不含金屬鋰，安全且能量密度高）
-          </div>
-        </div>
-
-        <!-- 內嵌 SVG：鋰離子電池層狀嵌鋰與充放電示意圖 -->
-        <div class="diagram-slot">
-          <svg viewBox="0 0 330 145" role="img" aria-label="鋰離子電池放電示意圖：左側負極為層狀嵌鋰石墨LixC6，右側正極為層狀嵌鋰氧化鈷Li(1-x)CoO2，中央為非水電解質，放電時鋰離子向右遷移，電子經外電路向右流過3.6V電壓表">
-            <defs>
-              <marker id="arr-li-yel" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--chalk-yellow)" />
-              </marker>
-              <marker id="arr-li-cyn" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--chalk-cyan)" />
-              </marker>
-            </defs>
-
-            <!-- 外電路與 3.6V -->
-            <polyline points="60,25 60,10 145,10" fill="none" stroke="var(--chalk-yellow)" stroke-width="1.3" />
-            <polyline points="185,10 270,10 270,25" fill="none" stroke="var(--chalk-yellow)" stroke-width="1.3" />
-            <circle cx="165" cy="10" r="11" fill="var(--diagram-bg)" stroke="var(--chalk-yellow)" stroke-width="1.3" />
-            <text x="165" y="14" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-yellow); font-size:8.5px;">3.6V</text>
-            <line x1="184" y1="5" x2="220" y2="5" stroke="var(--chalk-yellow)" stroke-width="1.3" marker-end="url(#arr-li-yel)" />
-            <text x="202" y="3" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-yellow); font-size:7.5px;">e⁻</text>
-
-            <text x="40" y="22" text-anchor="middle" class="svg-text" style="fill:var(--chalk-cyan); font-size:9.5px;">(－)</text>
-            <text x="290" y="22" text-anchor="middle" class="svg-text" style="fill:var(--chalk-orange); font-size:9.5px;">(＋)</text>
-
-            <!-- 負極 嵌鋰石墨層 -->
-            <rect x="25" y="25" width="65" height="78" rx="4" fill="rgba(103,232,249,0.08)" stroke="var(--chalk-cyan)" stroke-width="1.2" />
-            <line x1="30" y1="42" x2="85" y2="42" stroke="var(--text-sub)" stroke-width="1.2" />
-            <line x1="30" y1="62" x2="85" y2="62" stroke="var(--text-sub)" stroke-width="1.2" />
-            <line x1="30" y1="82" x2="85" y2="82" stroke="var(--text-sub)" stroke-width="1.2" />
-            <circle cx="45" cy="52" r="3.5" fill="var(--chalk-yellow)" />
-            <circle cx="68" cy="52" r="3.5" fill="var(--chalk-yellow)" />
-            <circle cx="55" cy="72" r="3.5" fill="var(--chalk-yellow)" />
-            <text x="57" y="112" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-cyan); font-size:9px;">負極 LiₓC₆</text>
-            <text x="57" y="122" text-anchor="middle" class="svg-text-sub" style="font-size:7.5px;">(嵌鋰石墨)</text>
-
-            <!-- 中間電解質與 Li+ 遷移 -->
-            <rect x="100" y="25" width="130" height="78" rx="2" fill="rgba(255,255,255,0.03)" stroke="var(--card-border)" stroke-dasharray="3,3" />
-            <line x1="115" y1="64" x2="155" y2="64" stroke="var(--chalk-yellow)" stroke-width="1.3" marker-end="url(#arr-li-yel)" />
-            <circle cx="132" cy="64" r="5" fill="var(--chalk-yellow)" />
-            <text x="132" y="66" text-anchor="middle" class="svg-chem" style="fill:#000; font-size:5.5px; font-weight:900;">Li⁺</text>
-            <text x="165" y="78" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-yellow); font-size:8px;">電解質 Li⁺ 遷移 →</text>
-            <text x="165" y="90" text-anchor="middle" class="svg-text-sub" style="font-size:7.2px;">(有機 LiClO₄ 非水溶劑)</text>
-
-            <!-- 正極 嵌鋰氧化鈷層 -->
-            <rect x="240" y="25" width="65" height="78" rx="4" fill="rgba(253,186,116,0.08)" stroke="var(--chalk-orange)" stroke-width="1.2" />
-            <line x1="245" y1="42" x2="300" y2="42" stroke="var(--chalk-orange)" stroke-width="1.1" stroke-dasharray="2,2" />
-            <line x1="245" y1="62" x2="300" y2="62" stroke="var(--chalk-orange)" stroke-width="1.1" stroke-dasharray="2,2" />
-            <line x1="245" y1="82" x2="300" y2="82" stroke="var(--chalk-orange)" stroke-width="1.1" stroke-dasharray="2,2" />
-            <circle cx="260" cy="52" r="3.5" fill="var(--chalk-yellow)" />
-            <circle cx="282" cy="72" r="3.5" fill="var(--chalk-yellow)" />
-            <text x="272" y="112" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-orange); font-size:9px;">正極 Li₁₋ₓCoO₂</text>
-            <text x="272" y="122" text-anchor="middle" class="svg-text-sub" style="font-size:7.5px;">(嵌鋰氧化鈷)</text>
-
-            <text x="165" y="136" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-green); font-size:7.5px; font-weight:800;">放電時：Li⁺ 移向正極 ｜ 充電時：Li⁺ 回到負極</text>
-          </svg>
-          <div class="diagram-caption">圖 5：鋰離子電池放電時 Li⁺ 與 e⁻ 遷移路徑</div>
-        </div>
-
-        <div class="reaction-box" style="border-left: 3px solid var(--chalk-cyan);">
-          <div style="font-weight:900; color:var(--chalk-yellow); margin-bottom:2px;">放電時半反應式</div>
-          <div class="eq-scroll">
-            <div><b style="color:var(--chalk-cyan);">負極(－)</b>：<code>LiₓC₆ → x Li⁺ ＋ x e⁻ ＋ C₆</code></div>
-            <div style="margin-top:2px;"><b style="color:var(--chalk-orange);">正極(＋)</b>：<code>x Li⁺ ＋ x e⁻ ＋ Li₁₋ₓCoO₂ → LiCoO₂</code></div>
-            <div style="margin-top:3px; border-top:1.5px solid var(--chalk-yellow); padding-top:2px;">
-              <b style="color:var(--chalk-yellow);">總反應</b>：<code>LiₓC₆ ＋ Li₁₋ₓCoO₂ → <span class="cloze" style="color:var(--chalk-green); font-weight:bold;">C₆ ＋ LiCoO₂</span></code>
-            </div>
-          </div>
-        </div>
-
-        <div class="note-pill">
-          💡 為何不能用水？鋰極易與水反應（產氫爆炸），故必須用有機非水溶劑！
-        </div>
-      </div>
-
-      <!-- 欄位三：氫氧燃料電池 (H₂-O₂ Fuel Cell) -->
-      <div class="col-card">
-        <div class="col-title">
-          <span>三、氫氧燃料電池 (質子交換膜)</span>
-          <span style="font-size:0.72rem; opacity:0.85;">PEM 型 · 多孔 Pt 電極 · 1.23 V</span>
-        </div>
-
-        <div class="section-box" style="border-left-color: var(--chalk-green);">
-          <div class="sub-head" style="color:var(--chalk-green);">質子交換膜 (PEM, Proton Exchange Membrane)</div>
-          <div style="font-size:0.75rem; line-height:1.58;">
-            • <b>多孔 Pt 電極</b>：Pt（鉑）同時作為<b>導電電極</b>與<b>催化劑</b>。<br>
-            • <b>PEM 膜</b>：僅允許 <span class="cloze" style="color:var(--chalk-cyan); font-weight:bold;">H⁺ (質子)</span> 通過，阻隔氣體直接混合。
-          </div>
-        </div>
-
-        <!-- 內嵌 SVG：氫氧燃料電池剖面與反應流程圖 -->
-        <div class="diagram-slot">
-          <svg viewBox="0 0 330 145" role="img" aria-label="氫氧燃料電池示意圖：左側負極通入氫氣，多孔Pt催化產生氫離子與電子，電子向上流過負載，氫離子通過中央PEM膜向右與通入的氧氣及電子結合生成水排出">
-            <defs>
-              <marker id="arr-fc-yel" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--chalk-yellow)" />
-              </marker>
-            </defs>
-
-            <!-- 外電路 -->
-            <polyline points="75,25 75,10 145,10" fill="none" stroke="var(--chalk-yellow)" stroke-width="1.3" />
-            <polyline points="185,10 255,10 255,25" fill="none" stroke="var(--chalk-yellow)" stroke-width="1.3" />
-            <circle cx="165" cy="10" r="10" fill="var(--diagram-bg)" stroke="var(--chalk-yellow)" stroke-width="1.3" />
-            <text x="165" y="13.5" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-yellow); font-size:8px;">V</text>
-            <text x="165" y="1" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-yellow); font-size:6.8px;">單槽 ~0.7-0.9V</text>
-            <line x1="185" y1="5" x2="220" y2="5" stroke="var(--chalk-yellow)" stroke-width="1.3" marker-end="url(#arr-fc-yel)" />
-            <text x="202" y="3" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-yellow); font-size:7px;">e⁻</text>
-
-            <text x="45" y="22" text-anchor="middle" class="svg-text" style="fill:var(--chalk-cyan); font-size:9.5px;">(－)</text>
-            <text x="285" y="22" text-anchor="middle" class="svg-text" style="fill:var(--chalk-orange); font-size:9.5px;">(＋)</text>
-
-            <!-- 反應槽外殼 -->
-            <rect x="35" y="25" width="260" height="85" rx="5" fill="rgba(255,255,255,0.02)" stroke="var(--card-border)" stroke-width="1.2" />
-
-            <!-- 左側 H2 流入 -->
-            <line x1="10" y1="42" x2="48" y2="42" stroke="var(--chalk-cyan)" stroke-width="1.5" marker-end="url(#arr-fc-yel)" />
-            <text x="15" y="35" class="svg-chem" style="fill:var(--chalk-cyan); font-size:8.5px;">H₂ 流入</text>
-
-            <!-- 負極 Pt 多孔 -->
-            <rect x="68" y="32" width="14" height="72" fill="rgba(148,163,184,0.6)" stroke="var(--chalk-cyan)" stroke-width="1.2" />
-            <text x="75" y="112" text-anchor="middle" class="svg-text-sub" style="font-size:7.2px;">負極 (－) Pt</text>
-
-            <!-- 中央 PEM 質子交換膜 -->
-            <rect x="155" y="25" width="20" height="85" fill="rgba(134,239,172,0.15)" stroke="var(--chalk-green)" stroke-width="1.2" stroke-dasharray="3,2" />
-            <line x1="105" y1="65" x2="148" y2="65" stroke="var(--chalk-green)" stroke-width="1.3" marker-end="url(#arr-fc-yel)" />
-            <text x="126" y="60" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-green); font-size:8.5px;">H⁺ →</text>
-            <text x="165" y="118" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-green); font-size:7.5px; font-weight:800;">PEM 膜 (僅 H⁺ 通過)</text>
-
-            <!-- 正極 Pt 多孔 -->
-            <rect x="248" y="32" width="14" height="72" fill="rgba(148,163,184,0.6)" stroke="var(--chalk-orange)" stroke-width="1.2" />
-            <text x="255" y="112" text-anchor="middle" class="svg-text-sub" style="font-size:7.2px;">正極 (＋) Pt</text>
-
-            <!-- 右側 O2 流入與 H2O 排出 -->
-            <line x1="320" y1="42" x2="280" y2="42" stroke="var(--chalk-orange)" stroke-width="1.5" marker-end="url(#arr-fc-yel)" />
-            <text x="315" y="35" text-anchor="end" class="svg-chem" style="fill:var(--chalk-orange); font-size:8.5px;">O₂ 流入</text>
-
-            <line x1="275" y1="85" x2="315" y2="85" stroke="var(--chalk-pink)" stroke-width="1.5" marker-end="url(#arr-fc-yel)" />
-            <text x="315" y="98" text-anchor="end" class="svg-chem" style="fill:var(--chalk-pink); font-size:8.5px;">H₂O 生成排出</text>
-          </svg>
-          <div class="diagram-caption">圖 6：氫氧燃料電池（PEM 型）反應原理示意</div>
-        </div>
-
-        <div class="reaction-box" style="border-left: 3px solid var(--chalk-green);">
-          <div style="font-weight:900; color:var(--chalk-yellow); margin-bottom:2px;">電極反應與電動勢 (中性/酸性)</div>
-          <div class="eq-scroll">
-            <div><b style="color:var(--chalk-cyan);">負極(－)</b>：<code>H₂ → 2H⁺ ＋ 2e⁻</code>  <b style="color:var(--chalk-cyan);">(E°＝ 0 V)</b></div>
-            <div style="margin-top:2px;"><b style="color:var(--chalk-orange);">正極(＋)</b>：<code>2H⁺ ＋ 2e⁻ ＋ 1/2 O₂ → H₂O</code>  <b style="color:var(--chalk-orange);">(E°＝ 1.23 V)</b></div>
-            <div style="margin-top:3px; border-top:1.5px solid var(--chalk-yellow); padding-top:2px;">
-              <b style="color:var(--chalk-yellow);">總反應</b>：<code>H₂ ＋ 1/2 O₂ → H₂O</code>  <b style="color:var(--chalk-yellow);">(ΔE°＝ 1.23 V)</b>
-            </div>
-          </div>
-          <div style="font-size:0.71rem; color:var(--chalk-pink); margin-top:3px;">
-            ⚠️ 實際工作電壓通常在 <span class="cloze">0.7～0.9 V</span> 之間（因過電位與內阻損耗）。
-          </div>
-        </div>
-
-        <div class="note-pill">
-          🌟 核心亮點：零碳排、純水產物，極度環保！
-        </div>
-      </div>
-
-      <!-- 欄位四：甲醇燃料電池 (DMFC) -->
-      <div class="col-card">
-        <div class="col-title">
-          <span>四、直接甲醇燃料電池 (DMFC)</span>
-          <span style="font-size:0.72rem; opacity:0.85;">液態燃料 · 碳氧化數 -2 → +4 · 6e⁻</span>
         </div>
 
         <div class="section-box" style="border-left-color: var(--chalk-pink);">
-          <div class="sub-head" style="color:var(--chalk-pink);">碳原子氧化數判定 (經典大考題)</div>
-          <div style="font-size:0.75rem; line-height:1.6;">
-            • 甲醇 <b>CH₃OH</b> 中：C 的氧化數為 <span class="cloze gold-val">-2</span><br>
-            • 二氧化碳 <b>CO₂</b> 中：C 的氧化數為 <span class="cloze gold-val">+4</span><br>
-            • 判定規則：電負度大原子 = -1，小原子 = +1。<br>
-            • <b>-2 → +4 轉移共 <span class="cloze" style="color:var(--chalk-pink); font-weight:bold;">6</span> 莫耳電子！</b>
+          <div class="sub-head" style="color:var(--chalk-pink);">展哥兩個必抓觀念陷阱</div>
+          <div style="font-size:0.74rem; line-height:1.62;">
+            • <b>① 鋰離子電池 ≠ 鋰電池</b>：日常手機用的可充電池是<span class="cloze" style="color:var(--chalk-yellow); font-weight:800;">鋰離子電池</span>（不含金屬鋰片），與一次性鈕扣「鋰電池」不同！<br>
+            • <b>② 燃料電池「像內燃機」</b>：本身不把全部反應物封死在殼內，只要像汽車加油一樣持續<b>補充燃料與氧氣</b>就能一直發電！
           </div>
         </div>
 
-        <!-- 內嵌 SVG：甲醇燃料電池與碳氧化數判定示意 -->
-        <div class="diagram-slot">
-          <svg viewBox="0 0 330 145" role="img" aria-label="甲醇燃料電池示意圖：左側負極通入甲醇與水反應產生二氧化碳與6個電子與6個氫離子，氫離子經PEM膜向右與氧氣及電子結合生成水">
-            <defs>
-              <marker id="arr-dmfc-yel" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--chalk-yellow)" />
-              </marker>
-            </defs>
-
-            <!-- 外電路 -->
-            <polyline points="75,25 75,10 145,10" fill="none" stroke="var(--chalk-yellow)" stroke-width="1.3" />
-            <polyline points="185,10 255,10 255,25" fill="none" stroke="var(--chalk-yellow)" stroke-width="1.3" />
-            <circle cx="165" cy="10" r="10" fill="var(--diagram-bg)" stroke="var(--chalk-yellow)" stroke-width="1.3" />
-            <text x="165" y="13.5" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-yellow); font-size:7.5px;">V</text>
-            <line x1="185" y1="5" x2="220" y2="5" stroke="var(--chalk-yellow)" stroke-width="1.3" marker-end="url(#arr-dmfc-yel)" />
-            <text x="202" y="3" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-yellow); font-size:7px;">6e⁻</text>
-
-            <text x="45" y="22" text-anchor="middle" class="svg-text" style="fill:var(--chalk-cyan); font-size:9.5px;">(－)</text>
-            <text x="285" y="22" text-anchor="middle" class="svg-text" style="fill:var(--chalk-orange); font-size:9.5px;">(＋)</text>
-
-            <!-- 反應槽 -->
-            <rect x="35" y="25" width="260" height="85" rx="5" fill="rgba(255,255,255,0.02)" stroke="var(--card-border)" stroke-width="1.2" />
-
-            <!-- 左側 -->
-            <line x1="10" y1="36" x2="48" y2="36" stroke="var(--chalk-cyan)" stroke-width="1.5" marker-end="url(#arr-dmfc-yel)" />
-            <text x="12" y="30" class="svg-chem" style="fill:var(--chalk-cyan); font-size:8px;">CH₃OH ＋ H₂O</text>
-
-            <line x1="52" y1="88" x2="10" y2="88" stroke="var(--chalk-pink)" stroke-width="1.5" marker-end="url(#arr-dmfc-yel)" />
-            <text x="12" y="100" class="svg-chem" style="fill:var(--chalk-pink); font-size:8px;">CO₂ 排出</text>
-
-            <!-- 負極 Pt 多孔 -->
-            <rect x="68" y="32" width="14" height="72" fill="rgba(148,163,184,0.6)" stroke="var(--chalk-cyan)" stroke-width="1.2" />
-
-            <!-- PEM -->
-            <rect x="155" y="25" width="20" height="85" fill="rgba(134,239,172,0.15)" stroke="var(--chalk-green)" stroke-width="1.2" stroke-dasharray="3,2" />
-            <line x1="105" y1="65" x2="148" y2="65" stroke="var(--chalk-green)" stroke-width="1.3" marker-end="url(#arr-dmfc-yel)" />
-            <text x="126" y="60" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-green); font-size:8.5px;">6H⁺ →</text>
-            <text x="165" y="118" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-green); font-size:7.5px; font-weight:800;">PEM (6H⁺ 遷移)</text>
-
-            <!-- 正極 Pt 多孔 -->
-            <rect x="248" y="32" width="14" height="72" fill="rgba(148,163,184,0.6)" stroke="var(--chalk-orange)" stroke-width="1.2" />
-
-            <!-- 右側 -->
-            <line x1="320" y1="42" x2="280" y2="42" stroke="var(--chalk-orange)" stroke-width="1.5" marker-end="url(#arr-dmfc-yel)" />
-            <text x="315" y="35" text-anchor="end" class="svg-chem" style="fill:var(--chalk-orange); font-size:8px;">O₂ (空氣) 流入</text>
-
-            <line x1="275" y1="85" x2="315" y2="85" stroke="var(--chalk-pink)" stroke-width="1.5" marker-end="url(#arr-dmfc-yel)" />
-            <text x="315" y="98" text-anchor="end" class="svg-chem" style="fill:var(--chalk-pink); font-size:8px;">H₂O 排出</text>
-          </svg>
-          <div class="diagram-caption">圖 7：直接甲醇燃料電池 (DMFC) 反應原理</div>
-        </div>
-
-        <div class="reaction-box" style="border-left: 3px solid var(--chalk-pink);">
-          <div style="font-weight:900; color:var(--chalk-yellow); margin-bottom:2px;">電極反應 (轉移 6e⁻)</div>
-          <div class="eq-scroll">
-            <div><b style="color:var(--chalk-cyan);">負極(－)</b>：<code>CH₃OH ＋ H₂O → CO₂ ＋ 6H⁺ ＋ 6e⁻</code></div>
-            <div style="margin-top:2px;"><b style="color:var(--chalk-orange);">正極(＋)</b>：<code>6H⁺ ＋ 6e⁻ ＋ 3/2 O₂ → 3H₂O</code></div>
-            <div style="margin-top:3px; border-top:1.5px solid var(--chalk-yellow); padding-top:2px;">
-              <b style="color:var(--chalk-yellow);">總反應</b>：<code>CH₃OH ＋ 3/2 O₂ → <span class="cloze" style="color:var(--chalk-pink); font-weight:bold;">CO₂ ＋ 2H₂O</span></code>
-            </div>
+        <div class="section-box" style="border-left-color: var(--chalk-orange);">
+          <div class="sub-head" style="color:var(--chalk-orange);">鉛蓄電池串聯回顧</div>
+          <div style="font-size:0.74rem; line-height:1.58;">
+            • <b>機車</b>：3 槽串聯 = <b style="color:var(--chalk-yellow);">6 V</b>（2 V × 3）<br>
+            • <b>汽車</b>：6 槽串聯 = <b style="color:var(--chalk-yellow);">12 V</b>（2 V × 6）
           </div>
         </div>
 
         <div class="note-pill">
-          💡 甲醇為液態，比氫氣更易儲存、運送，安全性與攜帶便利性高！
+          📌 一句話記分類：乾電池一次性、蓄與鋰離子可充電、燃料電池邊補邊發電！
+        </div>
+      </div>
+
+      <!-- 欄位二：鋰離子電池 -->
+      <div class="col-card">
+        <div class="col-title">
+          <span>二、鋰離子電池</span>
+          <span style="font-size:0.72rem; opacity:0.85;">非水電解質 LiClO₄ · 3.6 V</span>
+        </div>
+
+        <div class="cell-notation">
+          <div><b>電解質</b>：<span class="cloze" style="color:var(--chalk-yellow); font-weight:900;">非水電解質</span>（如 <b>LiClO₄</b> 溶於有機溶劑）</div>
+          <div style="font-size:0.7rem; color:var(--text-sub); margin-top:2px;">
+            不可用水！因鋰／嵌鋰石墨遇水易反應產 H₂，且水在 &gt;1.23 V 會電解。
+          </div>
+        </div>
+
+        <!-- 獨立圖檔 1：鋰離子電池 -->
+        <div class="diagram-slot">
+          <img src="fig1_li_ion_battery.png" alt="鋰離子電池放電構造示意圖：左側為嵌鋰離子的石墨負極，右側為嵌鋰離子的氧化鈷正極，中間為非水電解質與多孔隔離膜，放電時鋰離子與電子皆由左向右移動">
+          <div class="diagram-caption">圖 1：鋰離子電池放電構造（Li⁺ 與 e⁻ 均由左向右移）</div>
+        </div>
+
+        <div class="section-box" style="border-left-color: var(--chalk-cyan);">
+          <div class="sub-head" style="color:var(--chalk-cyan);">兩極材料（層狀嵌鋰結構）</div>
+          <div style="font-size:0.75rem; line-height:1.58;">
+            • <b>負極(－)</b>：<span class="cloze chem-nowrap" style="color:var(--chalk-cyan); font-weight:900;">LiₓC₆</span>（嵌 Li⁺ 的<b>石墨</b>，六角網狀層）<br>
+            • <b>正極(＋)</b>：<span class="cloze chem-nowrap" style="color:var(--chalk-orange); font-weight:900;">Li₍₁₋ₓ₎CoO₂</span>（嵌 Li⁺ 的<b>氧化鈷</b>，層狀晶格）
+          </div>
+        </div>
+
+        <div class="reaction-box" style="border-left: 3px solid var(--chalk-yellow);">
+          <div style="color:var(--chalk-yellow); font-weight:900; margin-bottom:2px;">放電時（正負極半反應與總反應）</div>
+          <div class="eq-scroll">
+            <div><b style="color:var(--chalk-cyan);">負極</b>：<code>LiₓC₆ → xLi⁺ ＋ xe⁻ ＋ C₆</code></div>
+            <div><b style="color:var(--chalk-orange);">正極</b>：<code>xLi⁺ ＋ xe⁻ ＋ Li₍₁₋ₓ₎CoO₂ → LiCoO₂</code></div>
+            <div style="border-top:1.5px solid var(--chalk-yellow); margin:4px 0;"></div>
+            <div><span class="eq-single-line">總：LiₓC₆ + Li₍₁₋ₓ₎CoO₂ ⇌ C₆ + LiCoO₂</span></div>
+          </div>
+          <div style="font-size:0.69rem; color:var(--text-sub); margin-top:3px; line-height:1.48;">
+            ※ 板書以簡式 <code>LiₓC₆ → Li⁺＋e⁻</code>、石墨簡寫為 <code>C</code>（並常舉例 <b>x ≈ 0.5</b>）；正式計量應保留 <code>x</code> 與 <code>C₆</code>。
+          </div>
+        </div>
+
+        <div class="note-pill">
+          🎯 記憶關鍵：放電時 Li⁺ 與 e⁻ 都往正極跑，充電時全部反向退回石墨層（「搖椅電池」）！
+        </div>
+      </div>
+
+      <!-- 欄位三：氫氧燃料電池 -->
+      <div class="col-card">
+        <div class="col-title">
+          <span>三、氫氧燃料電池</span>
+          <span style="font-size:0.72rem; opacity:0.85;">質子交換膜 · Pt 觸媒</span>
+        </div>
+
+        <div class="cell-notation">
+          <div><b>構造</b>：多孔 <b style="color:var(--chalk-cyan);">Pt 電極</b> ＋ 中央 <span class="cloze" style="color:var(--chalk-green); font-weight:900;">質子交換膜</span>（PEM）</div>
+          <div style="font-size:0.7rem; color:var(--text-sub); margin-top:2px;">
+            負極通 <b>H₂</b>、正極通 <b>O₂</b>（或空氣），僅 <b>H⁺</b> 可穿膜向右移動！
+          </div>
+        </div>
+
+        <!-- 獨立圖檔 2：氫氧燃料電池 -->
+        <div class="diagram-slot">
+          <img src="fig2_hydrogen_fuel_cell.png" alt="氫氧燃料電池構造示意圖：左側負極通入氫氣，右側正極通入氧氣，兩側皆使用多孔鉑電極，中央為質子交換膜，氫離子穿膜向右移動並於右側排出水">
+          <div class="diagram-caption">圖 2：氫氧燃料電池（PEMFC）構造（產物僅純水，零排碳）</div>
+        </div>
+
+        <!-- 板書趣味記憶口訣 -->
+        <div class="mnemonic-row">
+          <div class="mnemonic-pill">
+            <div style="color:var(--chalk-cyan); font-weight:900;">負極：H₂ → 2H⁺+2e⁻</div>
+            <div style="color:var(--chalk-yellow); font-weight:800;">「氫河入海流」</div>
+          </div>
+          <div class="mnemonic-pill">
+            <div style="color:var(--chalk-orange); font-weight:900;">正極：2H⁺+2e⁻+½O₂ → H₂O</div>
+            <div style="color:var(--chalk-yellow); font-weight:800;">「更上一層樓」</div>
+          </div>
+        </div>
+
+        <div class="reaction-box" style="border-left: 3px solid var(--chalk-green);">
+          <div style="color:var(--chalk-yellow); font-weight:900; margin-bottom:2px;">標準半反應與理論電位（酸性 PEM）</div>
+          <div class="eq-scroll">
+            <div><b style="color:var(--chalk-cyan);">負極</b>：<code>H₂ → 2H⁺ ＋ 2e⁻</code> <span style="color:var(--text-sub);">E° ＝ <b>0 V</b></span></div>
+            <div><b style="color:var(--chalk-orange);">正極</b>：<code>2H⁺ ＋ 2e⁻ ＋ ½O₂ → H₂O</code> <span style="color:var(--text-sub);">E° ＝ <b>1.23 V</b></span></div>
+            <div style="border-top:1.5px solid var(--chalk-yellow); margin:4px 0;"></div>
+            <div><span class="eq-single-line">總：H₂ ＋ ½O₂ → H₂O (E° ＝ 1.23 V)</span></div>
+          </div>
+          <div style="font-size:0.72rem; color:var(--chalk-red); font-weight:900; margin-top:4px; border-top:1px dashed var(--card-border); padding-top:3px;">
+            ⚠️ 理論 E° ＝ <span class="cloze">1.23 V</span>，但<b>實際輸出 &lt; 1 V</b>（通常約 0.6～0.8 V）！
+          </div>
+        </div>
+
+        <div class="note-pill">
+          ⚡ 展哥必考：題目問「標準電動勢」答 1.23 V，問「實際操作電壓」通常小於 1 V！
+        </div>
+      </div>
+
+      <!-- 欄位四：甲醇燃料電池 -->
+      <div class="col-card">
+        <div class="col-title">
+          <span>四、甲醇燃料電池（DMFC）</span>
+          <span style="font-size:0.72rem; opacity:0.85;">液態燃料 × 氧化數</span>
+        </div>
+
+        <!-- 獨立圖檔 3：甲醇燃料電池 -->
+        <div class="diagram-slot">
+          <img src="fig3_methanol_fuel_cell.png" alt="直接甲醇燃料電池構造示意圖：左側負極通入甲醇並排出二氧化碳，右側正極通入空氣並排出水，中央為質子交換膜，氫離子向右移動">
+          <div class="diagram-caption">圖 3：直接甲醇燃料電池（DMFC）——進甲醇排 CO₂、進空氣排水</div>
+        </div>
+
+        <!-- 獨立圖檔 4：共價鍵氧化數判斷 -->
+        <div class="diagram-slot">
+          <img src="fig4_methanol_ox_state.png" alt="甲醇至二氧化碳共價鍵氧化數判斷圖：利用電負度判斷共價鍵電子偏向，甲醇中碳為負二，二氧化碳中碳為正四，共失去六個電子">
+          <div class="diagram-caption">圖 4：共價鍵氧化數判斷（電負度大 −1、小 +1 ⇒ C：−2 → +4）</div>
+        </div>
+
+        <div class="reaction-box" style="border-left: 3px solid var(--chalk-purple);">
+          <div style="color:var(--chalk-yellow); font-weight:900; margin-bottom:2px;">半反應平衡（C 失 6e⁻，放大正極 3 倍）</div>
+          <div class="eq-scroll">
+            <div><b style="color:var(--chalk-cyan);">負極</b>：<code>CH₃OH＋H₂O → CO₂＋<span class="cloze" style="color:var(--chalk-green);">6H⁺＋6e⁻</span></code></div>
+            <div><b style="color:var(--chalk-orange);">正極</b>：<code>2H⁺＋2e⁻＋½O₂ → H₂O</code> <span style="color:var(--text-sub);">(×3)</span></div>
+            <div style="border-top:1.5px solid var(--chalk-yellow); margin:4px 0;"></div>
+            <div><span class="eq-single-line">總：CH₃OH＋3/2 O₂ → CO₂＋2H₂O</span></div>
+          </div>
+          <div style="font-size:0.69rem; color:var(--text-sub); margin-top:3px; line-height:1.45;">
+            ※ 兩式相加先得 <code>CH₃OH＋H₂O＋3/2 O₂ → CO₂＋3H₂O</code>，再消去兩側各 1 個 <code>H₂O</code> 即得最簡平衡式（整數式：<code>2CH₃OH＋3O₂ → 2CO₂＋4H₂O</code>）。
+          </div>
+        </div>
+
+        <div class="note-pill">
+          🔥 板書結論：燃料電池<span class="cloze">比直接燃燒效率更高</span>（免經熱機損耗）！
         </div>
       </div>
 
@@ -806,53 +791,89 @@
     <div class="extension-container" style="background: var(--ext-card-bg); border: 2px solid var(--ext-card-border); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 12px;">
       <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; border-bottom: 2px solid var(--ext-badge-border); padding-bottom: 8px;">
         <div style="font-size: 1.05rem; font-weight: 900; color: var(--ext-title); display: flex; align-items: center; gap: 8px;">
-          <span>🧠 【展氏新解】延伸思維：進階電池大考核心爭鳴、嵌鋰機制與燃料電池催化機理</span>
+          <span>🧠 【展氏新解】延伸思維：鋰離子 vs. 鋰電池、酸／鹼燃料電池對照、效率真相與碳氧化數階梯</span>
         </div>
-        <span style="font-size: 0.78rem; background: var(--ext-badge-bg); border: 1px solid var(--ext-badge-border); color: var(--ext-title); padding: 2px 8px; border-radius: 20px; font-weight: 800;">鋰離子嵌鋰 · 質子交換膜 · 碳氧化數 6e⁻ · 效率熱力學</span>
+        <span style="font-size: 0.78rem; background: var(--ext-badge-bg); border: 1px solid var(--ext-badge-border); color: var(--ext-title); padding: 2px 8px; border-radius: 20px; font-weight: 800;">鋰電池辨析 · 酸鹼燃料電池 · 能量效率 · 壓降原因 · 氧化數階梯</span>
       </div>
 
       <div class="ext-grid">
 
         <!-- 區塊 A -->
         <div style="background: var(--ext-inner-box); border: 1px solid var(--card-border); border-radius: 8px; padding: 11px; font-size: 0.84rem; display:flex; flex-direction:column; gap:6px;">
-          <div style="font-weight:800; color:var(--chalk-cyan); font-size:0.88rem;">
-            📌 A. 為什麼叫「鋰離子」電池而不是「鋰電池」？
+          <div style="font-weight:800; color:var(--chalk-purple); font-size:0.88rem;">
+            📌 A. 鋰離子電池 vs. 鋰（金屬）電池（大考最常考差別）
           </div>
           <p style="font-size:0.78rem; color:var(--text-sub); line-height:1.52;">
-            早期「鋰金屬電池」使用金屬鋰作負極，充放電時極易產生<b>鋰枝晶 (Dendrite)</b> 穿透隔膜引發短路爆炸！
-          </p>
-          <div class="reaction-box" style="padding:6px; font-size:0.74rem; line-height:1.58; margin-top:auto;">
-            • <b>「搖椅式電池」(Rocking-chair Battery)</b>：放電時 Li⁺ 從石墨層脫嵌移向氧化鈷層；充電時移回。全程鋰均以<b>離子狀態</b>進出主體結構，無金屬鋰生成，安全性大幅提升！<br>
-            • <b>工作電壓 3.6～3.7 V</b>：能量密度高、無記憶效應，為 3C 與電動車絕對主力。
-          </div>
-        </div>
-
-        <!-- 區塊 B -->
-        <div style="background: var(--ext-inner-box); border: 1px solid var(--card-border); border-radius: 8px; padding: 11px; font-size: 0.84rem; display:flex; flex-direction:column; gap:6px;">
-          <div style="font-weight:800; color:var(--chalk-green); font-size:0.88rem;">
-            📌 B. 氫氧燃料電池的酸性 vs 鹼性環境半反應
-          </div>
-          <p style="font-size:0.78rem; color:var(--text-sub); line-height:1.52;">
-            大考常考不同電解質環境的半反應，無論酸鹼，<b>總反應恆為 2H₂ + O₂ → 2H₂O</b>：
+            板書特別註記「<b>不是鋰電池</b>」，因為兩者負極材料與充放電性質完全不同：
           </p>
           <table class="mini-table" style="margin-top:auto;">
             <thead>
               <tr>
-                <th>環境</th>
-                <th>負極 (氧化)</th>
-                <th>正極 (還原)</th>
+                <th>比較項目</th>
+                <th>鋰（金屬）電池</th>
+                <th>鋰離子電池</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><b>酸性/PEM</b></td>
-                <td>H₂ → 2H⁺ ＋ 2e⁻</td>
-                <td>O₂ ＋ 4H⁺ ＋ 4e⁻ → 2H₂O</td>
+                <td><b>充放電類型</b></td>
+                <td><b>一次電池</b>（不可充）</td>
+                <td><b>二次電池</b>（可充放電）</td>
               </tr>
               <tr>
-                <td><b>鹼性 (KOH)</b></td>
-                <td>H₂ ＋ 2OH⁻ → 2H₂O ＋ 2e⁻</td>
-                <td>O₂ ＋ 2H₂O ＋ 4e⁻ → 4OH⁻</td>
+                <td><b>負極材料</b></td>
+                <td>純金屬 <b>Li</b></td>
+                <td>嵌鋰石墨 <b>LiₓC₆</b>（無金屬 Li 片）</td>
+              </tr>
+              <tr>
+                <td><b>正極材料</b></td>
+                <td>MnO₂ 等（常見型）</td>
+                <td><b>Li₍₁₋ₓ₎CoO₂</b> 等層狀氧化物</td>
+              </tr>
+              <tr>
+                <td><b>常見電壓 / 用途</b></td>
+                <td>約 <b>3.0 V</b>（鈕扣型電池）</td>
+                <td>額定約 <b>3.6～3.7 V</b>（手機、筆電、電動車）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 區塊 B -->
+        <div style="background: var(--ext-inner-box); border: 1px solid var(--card-border); border-radius: 8px; padding: 11px; font-size: 0.84rem; display:flex; flex-direction:column; gap:6px;">
+          <div style="font-weight:800; color:var(--chalk-cyan); font-size:0.88rem;">
+            📌 B. 氫氧燃料電池：「酸性（PEM）」vs.「鹼性（KOH）」
+          </div>
+          <p style="font-size:0.78rem; color:var(--text-sub); line-height:1.52;">
+            考題有時換成 <b>KOH(aq)</b> 當電解質，記得看清環境改寫半反應，總反應與理論 <b>E° = 1.23 V</b> 都相同：
+          </p>
+          <table class="mini-table" style="margin-top:auto;">
+            <thead>
+              <tr>
+                <th>項目</th>
+                <th>酸性（質子交換膜 PEM）</th>
+                <th>鹼性（KOH 水溶液）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><b>負極（氧化）</b></td>
+                <td><code>H₂ → 2H⁺＋2e⁻</code></td>
+                <td><code>H₂＋2OH⁻ → 2H₂O＋2e⁻</code></td>
+              </tr>
+              <tr>
+                <td><b>正極（還原）</b></td>
+                <td><code>½O₂＋2H⁺＋2e⁻ → H₂O</code></td>
+                <td><code>½O₂＋H₂O＋2e⁻ → 2OH⁻</code></td>
+              </tr>
+              <tr>
+                <td><b>離子移動方向</b></td>
+                <td><b>H⁺</b>：負極 → 正極</td>
+                <td><b>OH⁻</b>：正極 → 負極</td>
+              </tr>
+              <tr>
+                <td><b>總反應 / E°</b></td>
+                <td colspan="2"><code>H₂ ＋ ½O₂ → H₂O</code>（理論 <b>E° ＝ 1.23 V</b>）</td>
               </tr>
             </tbody>
           </table>
@@ -860,44 +881,93 @@
 
         <!-- 區塊 C -->
         <div style="background: var(--ext-inner-box); border: 1px solid var(--card-border); border-radius: 8px; padding: 11px; font-size: 0.84rem; display:flex; flex-direction:column; gap:6px;">
-          <div style="font-weight:800; color:var(--chalk-pink); font-size:0.88rem;">
-            📌 C. 甲醇燃料電池 (DMFC) 的 6 電子與氧化數速判
+          <div style="font-weight:800; color:var(--chalk-green); font-size:0.88rem;">
+            📌 C. 為何燃料電池「比直接燃燒效率更高」？
           </div>
-          <p style="font-size:0.78rem; color:var(--text-sub); line-height:1.52;">
-            有機物在電極上徹底氧化時，其轉移電子數是常考計算重點：
-          </p>
-          <div class="reaction-box" style="padding:6px; font-size:0.74rem; line-height:1.62; margin-top:auto;">
-            • <b>CH₃OH → CO₂</b>：碳原子從 <b>-2 變 +4</b>，釋出 <b>6e⁻</b>。<br>
-            • <b>計量關係</b>：每消耗 1 mol 甲醇，在負極產生 1 mol CO₂，並在正極消耗 1.5 mol O₂、轉移 6 mol e⁻！<br>
-            • <b>水的作用</b>：負極反應必須有 <b>H₂O</b> 參與（CH₃OH + H₂O → CO₂ + 6H⁺ + 6e⁻）。
+          <div class="reaction-box" style="padding:7px 8px; font-size:0.74rem; line-height:1.65; margin-top:auto;">
+            • <b>傳統火力／內燃機</b>：<code>化學能 → 熱能 → 動能 → 電能</code>，受限於熱力學<b>卡諾循環</b>，能量大量以廢熱散失，一般效率多落在約 <b>25%～45%</b>。<br>
+            • <b>燃料電池</b>：<code>化學能 → 電能</code>（一步電化學直接轉換），跳過燃燒生熱過程，一般發電效率可達約 <b>40%～60%</b>；若搭配廢熱回收（熱電聯產），整體利用率還能更高。<br>
+            • <b>附註：為何比喻成內燃機？</b>因為它本身不儲存有限燃料，需持續輸入燃料與氧氣才發電，屬於「開放式連續發電裝置」。
           </div>
         </div>
 
         <!-- 區塊 D -->
         <div style="background: var(--ext-inner-box); border: 1px solid var(--card-border); border-radius: 8px; padding: 11px; font-size: 0.84rem; display:flex; flex-direction:column; gap:6px;">
-          <div style="font-weight:800; color:var(--chalk-purple); font-size:0.88rem;">
-            📌 D. 燃料電池熱效率不受「卡諾熱機限制」
+          <div style="font-weight:800; color:var(--chalk-red); font-size:0.88rem;">
+            📌 D. 理論 E° ＝ 1.23 V，為何實際輸出常小於 1 V？
           </div>
           <p style="font-size:0.78rem; color:var(--text-sub); line-height:1.52;">
-            熱力學中，燃燒熱機效率受限於卡諾循環：η_max = 1 - T_c / T_h：
+            雖然熱力學算出的開路標準電動勢達 <b>1.23 V</b>，但接上負載實際放電時會受到三大損耗（極化壓降）影響：
           </p>
-          <div class="reaction-box" style="padding:6px; font-size:0.74rem; line-height:1.62; margin-top:auto;">
-            • 燃料電池是<b>直接化學能轉電能</b>（ΔG = ΔH - TΔS），電效率為 η = ΔG / ΔH。<br>
-            • 氫氧燃料電池理論電效率高達 <b style="color:var(--chalk-yellow);">83%</b>，實際效率亦可達 50%～60%，遠高於傳統汽油機的 25%！
+          <div class="reaction-box" style="padding:7px 8px; font-size:0.74rem; line-height:1.62; margin-top:auto;">
+            • <b>① 活化極化</b>：正極氧氣還原反應（ORR）活化能較高、速率較慢（因此兩極需昂貴的 <b>Pt 鉑觸媒</b>降低活化能），初期就先損失一段電壓。<br>
+            • <b>② 歐姆損失</b>：質子交換膜、電極與導線本身具有電阻，電流通過產生 <b>I·R 壓降</b>。<br>
+            • <b>③ 濃差極化</b>：高電流放電時，反應氣體擴散補充不及或生成水淹沒觸媒孔道，使工作電壓再往下掉，故單組實務多在約 <b>0.6～0.8 V</b>（需多組串聯成電池堆）。
+          </div>
+        </div>
+
+        <!-- 區塊 E（全寬） -->
+        <div class="ext-span-full" style="background: var(--ext-inner-box); border: 1px solid var(--chalk-yellow); border-radius: 8px; padding: 11px; font-size: 0.84rem; display:flex; flex-direction:column; gap:6px;">
+          <div style="font-weight:800; color:var(--chalk-yellow); font-size:0.88rem;">
+            📌 E. 氧化數電負度法延伸：從甲烷到二氧化碳的「碳氧化數階梯」
+          </div>
+          <p style="font-size:0.78rem; color:var(--text-sub); line-height:1.52;">
+            套用圖 4 的規則（<b>每條共價鍵：電負度大者 −1、小者 +1</b>；同種原子成鍵算 0；一般記 <code>O＝3.5 ＞ C＝2.5 ＞ H＝2.1</code>），一秒就能算出有機物中碳的氧化數：
+          </p>
+          <table class="mini-table">
+            <thead>
+              <tr>
+                <th>有機物 / 產物</th>
+                <th>甲烷 CH₄</th>
+                <th>甲醇 CH₃OH</th>
+                <th>甲醛 HCHO</th>
+                <th>甲酸 HCOOH</th>
+                <th>二氧化碳 CO₂</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><b>碳周圍共價鍵</b></td>
+                <td>4 條 C–H</td>
+                <td>3 條 C–H ＋ 1 條 C–O</td>
+                <td>2 條 C–H ＋ 1 條 C＝O</td>
+                <td>1 條 C–H ＋ 1 條 C–O ＋ 1 條 C＝O</td>
+                <td>2 條 C＝O</td>
+              </tr>
+              <tr>
+                <td><b>計算式</b></td>
+                <td>4×(−1)</td>
+                <td>3×(−1) ＋ 1×(+1)</td>
+                <td>2×(−1) ＋ 1×(+2)</td>
+                <td>1×(−1) ＋ 1×(+1) ＋ 1×(+2)</td>
+                <td>2×(+2)</td>
+              </tr>
+              <tr>
+                <td><b>碳氧化數</b></td>
+                <td style="color:var(--chalk-cyan); font-weight:900;">−4</td>
+                <td style="color:var(--chalk-cyan); font-weight:900;">−2</td>
+                <td style="color:var(--chalk-green); font-weight:900;">0</td>
+                <td style="color:var(--chalk-orange); font-weight:900;">＋2</td>
+                <td style="color:var(--chalk-red); font-weight:900;">＋4</td>
+              </tr>
+            </tbody>
+          </table>
+          <div style="font-size:0.74rem; color:var(--text-sub); line-height:1.55;">
+            💡 <b>補充（為何選甲醇 CH₃OH？）</b>：相較氫氣難儲存，甲醇在常溫為<b>液體</b>、體積能量密度高且方便攜帶補給；但其缺點是容易產生 <b>CO 中間產物毒化 Pt 觸媒</b>，且可能透過交換膜滲透（crossover）降低電池效率。每反應 <b>1 mol CH₃OH</b> 共轉移 <b>6 mol e⁻</b>！
           </div>
         </div>
 
       </div>
 
-      <!-- 展哥解題終極 SOP -->
+      <!-- 展哥講解：終極 SOP -->
       <div style="background: var(--ext-inner-box); border: 1.5px solid var(--chalk-yellow); border-radius: 8px; padding: 11px; font-size: 0.84rem; display:flex; flex-direction:column; gap:6px;">
         <div style="font-weight:900; color:var(--chalk-yellow); font-size:0.9rem;">
-          💡 展哥解題：鋰離子與燃料電池「一秒破題 3 金律」
+          💡 展哥講解：四大電池 × 鋰離子 × 燃料電池「三步解題 SOP」
         </div>
         <div class="reaction-box" style="padding:7px 8px; font-size:0.76rem; line-height:1.65;">
-          <b>1. 鋰離子電池盯「非水溶劑」與「嵌鋰結構」</b>：不可用水（防鋰反應），負極是石墨層嵌鋰 (LiₓC₆)，正極是鈷酸鋰 (Li₁₋ₓCoO₂)，Li⁺ 與 e⁻ 全程不轉化為金屬鋰。<br>
-          <b>2. 氫氧燃料電池盯「Pt 電極與 PEM 膜」</b>：Pt 既是導線也是催化劑，質子交換膜只讓 <b>H⁺</b> 穿過；負極 H₂ 氧化，正極 O₂ 還原生成水。<br>
-          <b>3. 甲醇燃料電池盯「6 電子與碳氧化數」</b>：C 原子從 <b>-2 升至 +4</b> 轉移 <b>6e⁻</b>！總反應 CH₃OH + 3/2 O₂ → CO₂ + 2H₂O，效率遠高於直接燃燒。
+          <b>1. 先認電壓與類別</b>：乾電池 <b>1.5 V</b>（一次）、鉛蓄電池 <b>2.0 V</b>／槽（二次）、鋰離子電池 <b>3.6 V</b>（二次，非金屬鋰電池）、燃料電池理論 <b>1.23 V</b> 但實際 <b>&lt; 1 V</b>（持續補燃料）。<br>
+          <b>2. 鋰離子盯「非水」與「嵌層」</b>：電解質必為有機溶劑（如 <b>LiClO₄</b>）；放電時負極石墨層 <b>LiₓC₆</b> 吐出 <b>Li⁺</b>，與外電路 <b>e⁻</b> 一起往正極氧化鈷 <b>Li₍₁₋ₓ₎CoO₂</b> 匯合形成 <b>LiCoO₂</b>；充電全反過來。<br>
+          <b>3. 燃料電池盯「離子穿膜」與「氧化數差」</b>：酸性 PEM 記 <b>H⁺ 往正極</b>、鹼性 KOH 記 <b>OH⁻ 往負極</b>；遇到有機燃料（如 CH₃OH → CO₂）立刻畫結構、按電負度算碳氧化數差（<b>−2 → +4 ⇒ 失 6e⁻</b>），配平永遠不出错！
         </div>
       </div>
 
@@ -905,8 +975,11 @@
 
     <!-- 頁尾版權 -->
     <div class="footer">
-      <div>展氏新解 · 進階實用電池：電池總比較、鋰離子電池、氫氧與甲醇燃料電池</div>
+      <div>展氏新解 · 實用電池：四大電池比較、鋰離子電池與燃料電池（氫氧／甲醇）</div>
       <div class="footer-copyright">© 展氏新解 版權所有</div>
+      <div style="font-size:0.78rem; opacity:0.85; margin-top:4px;">
+        👀 累計點閱：<span id="pageViews" style="color:var(--chalk-yellow); font-weight:bold;">1</span> 次
+      </div>
     </div>
 
   </div>
@@ -917,13 +990,13 @@
       <div class="quiz-header">
         <div style="display:flex; align-items:center; gap:8px;">
           <span class="brand-tag">展氏新解</span>
-          <h2 style="font-size:1.15rem; font-weight:900;">實用電池綜合即時檢測 (8題)</h2>
+          <h2 style="font-size:1.15rem; font-weight:900;">四大電池、鋰離子與燃料電池即時檢測</h2>
         </div>
         <button class="btn" style="background:#dc2626; color:#fff; border:none;" onclick="closeQuiz()">✕ 關閉返回講義</button>
       </div>
 
       <div class="quiz-stats-bar">
-        <span>已作答：<b id="answeredCount">0</b> / <span id="totalCount">8</span> 題</span>
+        <span>已作答：<b id="answeredCount">0</b> / <span id="totalCount">5</span> 題</span>
         <span>答對率：<b id="accuracyRate" style="color:var(--chalk-yellow);">0%</b></span>
         <button class="btn" style="padding:2px 8px; font-size:0.75rem;" onclick="resetQuiz()">🔄 全部重置</button>
       </div>
@@ -933,90 +1006,198 @@
   </div>
 
   <script>
+    (function initPageViews() {
+      const STORAGE_KEY = 'zhan_practical_li_fuel_battery_views_v1';
+      const el = document.getElementById('pageViews');
+      if (!el) return;
+      let count = 1;
+      try {
+        const prev = parseInt(localStorage.getItem(STORAGE_KEY), 10);
+        count = Number.isFinite(prev) && prev >= 1 ? prev + 1 : 1;
+        localStorage.setItem(STORAGE_KEY, String(count));
+      } catch (err) {
+        count = 1;
+      }
+      el.textContent = String(count);
+    })();
+
     const QUESTION_BANK = [
       {
         id: 1,
-        level: "基礎觀念：乾電池定義",
-        question: "關於碳鋅電池與乾電池的敘述，下列何者「錯誤」？",
+        level: "基礎觀念：四大電池電壓與分類對照",
+        question: "關於乾電池、鉛蓄電池、鋰離子電池與燃料電池的比較敘述，下列何者「錯誤」？",
         options: [
-          "A. 碳鋅電池又稱勒克朗舍電池，電壓約為 1.5 V",
-          "B. 電池內部電解質調成黏稠糊狀，但仍含有水分以利離子導電",
-          "C. 負極為外層鋅殼，放電時逐漸溶解變薄",
-          "D. 碳棒為正極材料，直接在放電中被氧化成二氧化碳",
-          "E. 二氧化錳 (MnO₂) 擔任去極劑，負責清除生成的氫氣"
+          "A. 碳鋅與鹼性乾電池電壓皆約 1.5 V，屬於不可充電的一次電池",
+          "B. 鉛蓄電池單槽電壓 2.0 V，汽車通常將 6 槽串聯成 12 V 使用",
+          "C. 鋰離子電池與日常鈕扣型一次鋰電池相同，負極都是純金屬鋰片",
+          "D. 鋰離子電池額定電壓約 3.6 V，屬於可重複充放電的二次電池",
+          "E. 燃料電池需持續補充燃料與氧氣，概念上類似內燃機而非封閉儲電電池"
         ],
-        answer: 3,
-        explanation: "【解析】：碳棒為惰性電極只負責導電，不直接參與氧化還原，更不會被氧化成 CO₂。故選 D。"
+        answer: 2,
+        explanation: "【展氏新解解析】：<br>• <b>鋰離子電池 ≠ 鋰電池</b>！鋰離子電池屬於二次電池，其負極是「<b>嵌 Li⁺ 的石墨（LiₓC₆）</b>」、正極是「<b>嵌 Li⁺ 的氧化鈷（Li₍₁₋ₓ₎CoO₂）</b>」，正常操作下沒有純金屬鋰片；鈕扣型一次鋰電池才使用純金屬 Li。<br>• 故錯誤敘述為 C。"
       },
       {
         id: 2,
-        level: "鉛蓄電池：放電極板與密度變化",
-        question: "鉛蓄電池放電時，下列敘述何者「錯誤」？",
+        level: "高頻考點：鋰離子電池電解質與離子流向",
+        question: "下列關於鋰離子電池（使用 LiClO₄ 非水電解質）在「放電」時的敘述，何者「正確」？",
         options: [
-          "A. 負極與正極表面皆會生成白色沉澱 PbSO₄(s)，故兩極質量皆增加",
-          "B. 電解液消耗硫酸並產生水，導致密度下降",
-          "C. 滿電時電解液密度高，浮球浮起；沒電時密度降低，浮球下沉",
-          "D. 硫酸濃度下降，故溶液 pH 值隨之降低"
+          "A. 電解質必須改用 LiClO₄ 水溶液，才能讓導電度最大化",
+          "B. 放電時負極（LiₓC₆）釋出 Li⁺ 與 e⁻，其中 Li⁺ 穿過隔離膜移向正極",
+          "C. 放電時外電路的電子由正極氧化鈷（Li₍₁₋ₓ₎CoO₂）流向負極石墨（LiₓC₆）",
+          "D. 正極氧化鈷在放電時發生氧化反應，釋放電子進入外電路",
+          "E. 充電時，Li⁺ 會繼續由負極石墨移向正極氧化鈷"
         ],
-        answer: 3,
-        explanation: "【解析】：放電消耗 H₂SO₄（H⁺ 減少），酸性變弱，pH 值應該「上升」而非降低。故選 D。"
+        answer: 1,
+        explanation: "【展氏新解解析】：<br>• <b>A 錯</b>：必用<b>非水電解質</b>（有機溶劑），因嵌鋰材料遇水會反應產 H₂ 且水在 3.6 V 下會被電解。<br>• <b>B 正確</b>：放電時負極 <code>LiₓC₆ → xLi⁺＋xe⁻＋C₆</code>，Li⁺ 經非水電解質穿過隔離膜移向正極 <code>Li₍₁₋ₓ₎CoO₂</code>，電子則經外電路流向正極。<br>• <b>C、D 錯</b>：電子由負極流向正極，正極發生<b>還原反應</b>。<br>• <b>E 錯</b>：充電方向相反，Li⁺ 由正極退回負極石墨層間。故選 B。"
       },
       {
         id: 3,
-        level: "電池大對決：四種電池核心比較",
-        question: "關於常見實用電池的比較，下列敘述何者「正確」？",
+        level: "氫氧燃料電池：標準電位與實際輸出電壓",
+        question: "在酸性（質子交換膜 PEM）氫氧燃料電池運作時，下列敘述何者「錯誤」？",
         options: [
-          "A. 鋰離子電池與一次鋰電池相同，負極均使用金屬鋰片",
-          "B. 氫氧燃料電池單槽電壓可達 3.6 V，故可用於電動車",
-          "C. 燃料電池直接將化學能轉為電能，不受卡諾循環限制，效率比內燃機高",
-          "D. 鋰離子電池的工作電壓約 1.5 V，電解質為稀硫酸水溶液"
+          "A. 負極通入氫氣（H₂）並發生氧化反應：H₂ → 2H⁺ ＋ 2e⁻（E° ＝ 0 V）",
+          "B. 反應產生的質子（H⁺）穿過質子交換膜由負極移向正極",
+          "C. 正極通入氧氣（O₂）發生還原反應生成水：2H⁺ ＋ 2e⁻ ＋ ½O₂ → H₂O（E° ＝ 1.23 V）",
+          "D. 電池總反應為 H₂ ＋ ½O₂ → H₂O，由於標準電動勢為 1.23 V，因此實際運作電壓恆高於 1.23 V",
+          "E. 氫氧燃料電池直接將化學能轉為電能，能源轉換效率一般高於傳統燃燒熱機"
         ],
-        answer: 2,
-        explanation: "【解析】：燃料電池直接化學能轉電能，效率 40~60% 遠高於熱機限制；鋰離子電池電壓約 3.6 V 且不含金屬鋰。故選 C。"
+        answer: 3,
+        explanation: "【展氏新解解析】：<br>• 氫氧燃料電池的理論標準電動勢 <b>E° ＝ 1.23 V</b>，但接上負載實際操作時，受到<b>活化極化（ORR 動力學慢）、歐姆電阻壓降、濃差極化</b>等因素損耗，單組實際輸出電壓通常<b>小於 1 V</b>（約 0.6～0.8 V），絕不可能恆高於 1.23 V。<br>• 故錯誤敘述為 D。"
       },
       {
         id: 4,
-        level: "鋰離子電池：工作原理與嵌鋰機制",
-        question: "關於鋰離子電池 (Lithium-ion Battery) 的充放電原理，下列敘述何者「正確」？",
+        level: "甲醇燃料電池計量：半反應與總反應",
+        question: "已知直接甲醇燃料電池（DMFC）以質子交換膜運作，負極反應為 CH₃OH ＋ H₂O → CO₂ ＋ 6H⁺ ＋ 6e⁻，正極反應為 2H⁺ ＋ 2e⁻ ＋ ½O₂ → H₂O。當電池消耗 0.5 莫耳甲醇時，下列敘述何者「正確」？",
         options: [
-          "A. 放電時，負極的反應為 LiₓC₆ → x Li⁺ ＋ x e⁻ ＋ C₆",
-          "B. 放電時，Li⁺ 離子透過電解質向負極移動",
-          "C. 電池內部的電解質為含 Li⁺ 的水溶液，可提高導電度",
-          "D. 充電時，正極極板質量會增加"
+          "A. 外電路共轉移 1.0 莫耳電子",
+          "B. 正極共消耗 0.5 莫耳氧氣（O₂）",
+          "C. 反應共淨生成 1.0 莫耳水（H₂O）與 0.5 莫耳二氧化碳（CO₂）",
+          "D. 氫離子（H⁺）會透過質子交換膜由正極移向負極",
+          "E. 甲醇在正極發生還原反應，轉變為二氧化碳"
         ],
-        answer: 0,
-        explanation: "【解析】：A 正確；放電時陽離子 (Li⁺) 向正極移動；電解質必須是非水有機溶劑以免鋰與水反應；充電時正極脫鋰 (質量減輕)。"
+        answer: 2,
+        explanation: "【展氏新解解析】：<br>• 先將正極放大 3 倍與負極相加：<code>CH₃OH＋H₂O＋3/2 O₂ → CO₂＋3H₂O</code>，消去兩側 1 個 H₂O 得淨總反應：<b><code>CH₃OH ＋ 3/2 O₂ → CO₂ ＋ 2H₂O</code></b>（轉移 <b>6 mol e⁻</b>）。<br>• 當消耗 <b>0.5 mol CH₃OH</b> 時：轉移 <code>0.5×6 ＝ 3.0 mol e⁻</code>（A 錯）、消耗 <code>0.5×1.5 ＝ 0.75 mol O₂</code>（B 錯）、淨生成 <code>0.5×2 ＝ 1.0 mol H₂O</code> 與 <code>0.5 mol CO₂</code>（<b>C 正確</b>）。<br>• D 錯：H⁺ 應由負極移向正極；E 錯：甲醇在<b>負極氧化</b>。故選 C。"
       },
       {
         id: 5,
-        level: "氫氧燃料電池：電極反應與質子交換膜",
-        question: "在使用質子交換膜 (PEM) 的氫氧燃料電池中，下列敘述何者「錯誤」？",
+        level: "觀念進階：共價鍵電負度求碳氧化數",
+        question: "利用共價鍵電負度分配法（每條共價鍵：電負度大者記 −1、小者記 ＋1；電負度 O＞C＞H），下列化合物中「碳（C）的氧化數」何者「正確」？",
         options: [
-          "A. 負極通入氫氣發生氧化反應：H₂ → 2H⁺ ＋ 2e⁻",
-          "B. 質子交換膜主要功能是只允許 H⁺ 穿過，並阻隔 H₂ 與 O₂ 直接混合",
-          "C. 正極通入氧氣，產物為 H₂O",
-          "D. 多孔鉑 (Pt) 電極僅具導電功能，不具催化作用"
-        ],
-        answer: 3,
-        explanation: "【解析】：多孔 Pt 不僅是導電電極，更是催化氫氣解離與氧氣還原的關鍵催化劑。故選 D。"
-      },
-      {
-        id: 6,
-        level: "甲醇燃料電池：碳原子氧化數判定",
-        question: "在直接甲醇燃料電池 (DMFC) 中，甲醇在負極被氧化為二氧化碳。在此反應中，每消耗 1 莫耳甲醇，碳原子氧化數變化及轉移電子數為何？",
-        options: [
-          "A. 氧化數由 -1 變為 +4，轉移 5 莫耳電子",
-          "B. 氧化數由 -2 變為 +4，轉移 6 莫耳電子",
-          "C. 氧化數由 0 變為 +4，轉移 4 莫耳電子",
-          "D. 氧化數由 +2 變為 +4，轉移 2 莫耳電子"
+          "A. 甲醇（CH₃OH）中的碳氧化數為 ＋2",
+          "B. 甲醇（CH₃OH）氧化為二氧化碳（CO₂）時，碳的氧化數由 −2 升高為 ＋4",
+          "C. 甲醛（HCHO）中的碳氧化數為 −2",
+          "D. 甲酸（HCOOH）中的碳氧化數為 ＋4",
+          "E. 二氧化碳（CO₂）中的碳氧化數為 −4"
         ],
         answer: 1,
-        explanation: "【解析】：CH₃OH 中 C 為 -2，CO₂ 中 C 為 +4，變化為 +6，每莫耳甲醇釋出 6 莫耳電子。故選 B。"
-      },
-      {
-        id: 7,
-        level: "進階計算：鉛蓄電池增重",
-        question: "某鉛蓄電池放電轉移 1.0 莫耳電子時，負極板質量變化與消耗 H₂SO₄ 莫耳數為何？",
-        options: [
-          "A. 負極增重 48 克，消耗 1.0 mol H₂SO₄",
-          "B
+        explanation: "【展氏新解解析】：<br>• <b>CH₃OH</b>：3 條 C–H（C 較大，得 −3）＋ 1 條 C–O（O 較大，C 得 ＋1）⇒ C ＝ <b>−2</b>。<br>• <b>CO₂</b>：2 條 C＝O（O 較大，C 各得 ＋2）⇒ C ＝ <b>＋4</b>。<br>• 故氧化數變化為 <b>−2 → ＋4（失去 6e⁻，氧化）</b>，B 正確！其餘：HCHO 為 0、HCOOH 為 ＋2。故選 B。"
+      }
+    ];
+
+    const userAnswers = {};
+
+    function renderQuiz() {
+      const container = document.getElementById('quizList');
+      container.innerHTML = '';
+      document.getElementById('totalCount').innerText = QUESTION_BANK.length;
+
+      QUESTION_BANK.forEach((q, idx) => {
+        const qCard = document.createElement('div');
+        qCard.className = 'question-block';
+
+        let optsHtml = q.options.map((opt, optIdx) => `
+          <button class="opt-btn" id="btn_${q.id}_${optIdx}" onclick="selectAnswer(${q.id}, ${optIdx}, ${q.answer})">
+            ${opt}
+          </button>
+        `).join('');
+
+        qCard.innerHTML = `
+          <div>
+            <span class="q-badge">${q.level}</span>
+            <div style="font-weight: 800; font-size: 0.92rem; line-height: 1.5; margin-top: 4px;">第 ${idx + 1} 題：${q.question}</div>
+          </div>
+          <div class="option-list">${optsHtml}</div>
+          <div class="expl-box" id="expl_${q.id}">${q.explanation}</div>
+        `;
+        container.appendChild(qCard);
+      });
+      updateStats();
+    }
+
+    function selectAnswer(qid, selectedIdx, correctIdx) {
+      if (userAnswers[qid] !== undefined) return;
+      userAnswers[qid] = selectedIdx;
+      const q = QUESTION_BANK.find(item => item.id === qid);
+
+      q.options.forEach((_, optIdx) => {
+        const btn = document.getElementById(`btn_${qid}_${optIdx}`);
+        btn.disabled = true;
+        if (optIdx === correctIdx) {
+          btn.classList.add('correct');
+          btn.innerHTML += ' ✓ (正確)';
+        }
+      });
+
+      if (selectedIdx !== correctIdx) {
+        const wrongBtn = document.getElementById(`btn_${qid}_${selectedIdx}`);
+        wrongBtn.classList.add('wrong');
+        wrongBtn.innerHTML += ' ✕ (您的選擇)';
+      }
+
+      document.getElementById(`expl_${qid}`).classList.add('show');
+      updateStats();
+    }
+
+    function updateStats() {
+      const answeredKeys = Object.keys(userAnswers);
+      const answeredCount = answeredKeys.length;
+      document.getElementById('answeredCount').innerText = answeredCount;
+
+      let correctCount = 0;
+      answeredKeys.forEach(qid => {
+        const q = QUESTION_BANK.find(item => item.id == qid);
+        if (userAnswers[qid] === q.answer) {
+          correctCount++;
+        }
+      });
+
+      const accuracy = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0;
+      document.getElementById('accuracyRate').innerText = accuracy + '%';
+    }
+
+    function resetQuiz() {
+      Object.keys(userAnswers).forEach(key => delete userAnswers[key]);
+      renderQuiz();
+    }
+
+    function openQuiz() {
+      document.getElementById('quizModal').classList.add('active');
+      renderQuiz();
+    }
+
+    function closeQuiz() {
+      document.getElementById('quizModal').classList.remove('active');
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle('theme-paper');
+    }
+
+    function toggleCloze() {
+      document.body.classList.toggle('cloze-mode');
+      document.querySelectorAll('.cloze').forEach(el => el.classList.remove('revealed'));
+    }
+
+    document.addEventListener('click', function(e) {
+      if (!document.body.classList.contains('cloze-mode')) return;
+      const clozeTarget = e.target.closest('.cloze');
+      if (clozeTarget) {
+        e.stopPropagation();
+        clozeTarget.classList.toggle('revealed');
+      }
+    });
+
+    renderQuiz();
+  </script>
+</body>
+</html>
